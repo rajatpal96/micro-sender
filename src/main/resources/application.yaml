@@ -1,0 +1,20 @@
+spring:
+  application:
+    name : micro-sender
+  rabbitmq:
+    host: localhost             # RabbitMQ server host
+    port: 5672                  # RabbitMQ server port
+    username: myuser             # Username for RabbitMQ connection
+    password: rajat             # Password for RabbitMQ connection
+    virtual-host: /             # Virtual host to connect to (defaults to '/')
+    ssl:
+      enabled: false            # Enable SSL/TLS for connection (set to true for secure connections)
+    listener:
+      simple:
+        default-requeue-rejected: false # Whether to requeue rejected messages by default
+        retry:
+          enabled: true         # Enable retry mechanism for message consumption
+          initial-interval: 1000 # Initial interval for retries in milliseconds
+          max-interval: 10000   # Maximum interval for retries in milliseconds
+          max-attempts: 3       # Maximum number of retry attempts
+        acknowledge-mode: auto  # Acknowledgment mode for messages (e.g., auto, manual, none)
